@@ -1,0 +1,1084 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CHIJUU! チーズケーキ | Japanese Cheesecake Depok</title>
+    <meta name="description" content="CHIJUU, cheesecake lumer ala Jepang di Depok. Varian Original, Strawberry, dan Oreo mulai Rp 16.000. Buka 24 jam, kirim ke Depok dan Bogor.">
+    <meta property="og:title" content="CHIJUU! チーズケーキ | Japanese Cheesecake Depok">
+    <meta property="og:description" content="Cheesecake lumer ala Jepang. Buka 24 jam, kirim ke Depok dan Bogor.">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1533134242443-d4fd215305ad?auto=format&fit=crop&w=1200&q=80">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧀</text></svg>">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script src="https://unpkg.com/lucide@0.383.0/dist/umd/lucide.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        display: ['Fredoka', 'sans-serif'],
+                        body: ['Plus Jakarta Sans', 'sans-serif'],
+                        manga: ['Bangers', 'cursive'],
+                    },
+                    colors: {
+                        cream: '#FFFDF7',
+                        cheese: '#FFD54F',
+                        cheeseDark: '#FFB300',
+                        strawberry: '#FF708D',
+                        oreo: '#2D2926',
+                        ink: '#1E1B18',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        :root { --ink: #1E1B18; --cream: #FFFDF7; --cheese: #FFD54F; --strawberry: #FF708D; }
+
+        body {
+            background-color: var(--cream);
+            color: var(--ink);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            overflow-x: hidden;
+            background-image: radial-gradient(#1E1B1814 1.5px, transparent 1.5px);
+            background-size: 22px 22px;
+        }
+
+        .clay-manga-card {
+            background: #FFFFFF;
+            border: 3.5px solid var(--ink);
+            border-radius: 28px;
+            box-shadow: 8px 8px 0px var(--ink), inset -6px -6px 14px rgba(0,0,0,0.06), inset 6px 6px 14px rgba(255,255,255,0.9);
+            transition: transform 0.25s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.25s ease;
+        }
+        .clay-manga-card:hover {
+            transform: translate(-3px, -3px);
+            box-shadow: 11px 11px 0px var(--ink), inset -6px -6px 14px rgba(0,0,0,0.06), inset 6px 6px 14px rgba(255,255,255,0.9);
+        }
+
+        .clay-soft {
+            background: linear-gradient(145deg, #ffffff, #fff7e0);
+            border: 3px solid var(--ink);
+            border-radius: 32px;
+            box-shadow: 0 14px 28px rgba(30,27,24,0.08), inset -8px -8px 16px rgba(255,193,7,0.18), inset 8px 8px 16px rgba(255,255,255,1);
+        }
+
+        .clay-btn {
+            border: 3px solid var(--ink);
+            border-radius: 999px;
+            box-shadow: 0 5px 0 var(--ink), inset 0 4px 6px rgba(255,255,255,0.65), inset 0 -4px 6px rgba(0,0,0,0.12);
+            transition: all 0.15s cubic-bezier(0.34,1.56,0.64,1);
+            cursor: pointer;
+            user-select: none;
+        }
+        .clay-btn:hover { transform: translateY(-2px); box-shadow: 0 7px 0 var(--ink), inset 0 4px 6px rgba(255,255,255,0.75), inset 0 -4px 6px rgba(0,0,0,0.12); }
+        .clay-btn:active { transform: translateY(4px); box-shadow: 0 1px 0 var(--ink), inset 0 2px 4px rgba(0,0,0,0.2); }
+        .clay-btn:focus-visible, a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible {
+            outline: 3px solid var(--strawberry);
+            outline-offset: 3px;
+        }
+
+        .manga-bubble {
+            position: relative;
+            background: #FFFFFF;
+            border: 3px solid var(--ink);
+            border-radius: 24px;
+            box-shadow: 5px 5px 0px var(--ink);
+        }
+
+        .manga-rays {
+            background: repeating-conic-gradient(from 0deg, rgba(255,213,79,0.25) 0deg 10deg, transparent 10deg 20deg);
+        }
+
+        .manga-sfx-text {
+            font-family: 'Bangers', cursive;
+            letter-spacing: 0.06em;
+            -webkit-text-stroke: 2px var(--ink);
+            text-shadow: 3px 3px 0px var(--ink);
+        }
+
+        ::-webkit-scrollbar { width: 10px; }
+        ::-webkit-scrollbar-track { background: #FFFDF7; }
+        ::-webkit-scrollbar-thumb { background: #FFD54F; border: 2px solid #1E1B18; border-radius: 999px; }
+
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(2deg); }
+        }
+        .animate-float { animation: floatSlow 4s ease-in-out infinite; }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-cheese selection:text-ink pb-24 md:pb-0">
+
+    <!-- TOAST -->
+    <div id="toast-container" class="fixed top-24 right-4 sm:right-6 z-50 flex flex-col gap-3 pointer-events-none max-w-xs w-full" role="status" aria-live="polite"></div>
+
+    <!-- NAVBAR -->
+    <header class="sticky top-0 z-40 px-4 pt-3 pb-2">
+        <nav class="max-w-6xl mx-auto bg-white/95 backdrop-blur-md border-[3px] border-ink rounded-full px-5 py-3 shadow-[0_6px_0_#1E1B18] flex items-center justify-between">
+            <a href="#beranda" class="flex items-center gap-2.5 group" aria-label="CHIJUU, kembali ke beranda">
+                <div class="w-10 h-10 rounded-2xl bg-cheese border-[2.5px] border-ink overflow-hidden flex items-center justify-center group-hover:rotate-12 transition-transform">
+    <img src="images/logo.jpg" alt="Logo CHIJUU" class="w-full h-full object-cover">
+</div>
+                <div class="flex flex-col">
+                    <span class="font-display font-bold text-2xl leading-none tracking-tight text-ink">CHIJUU<span class="text-strawberry">!</span></span>
+                    <span class="text-[10px] font-extrabold tracking-widest uppercase text-ink/60">チーズケーキ</span>
+                </div>
+            </a>
+
+            <div class="hidden lg:flex items-center gap-5 font-display font-semibold text-base whitespace-nowrap">
+                <a href="#beranda" class="hover:text-cheeseDark transition-colors">Beranda</a>
+                <a href="#tentang" class="hover:text-cheeseDark transition-colors">Tentang</a>
+                <a href="#cara-pesan" class="hover:text-cheeseDark transition-colors">Cara Pesan</a>
+                <a href="#katalog" class="hover:text-cheeseDark transition-colors">Katalog</a>
+                <a href="#contact" class="hover:text-cheeseDark transition-colors">Kontak</a>
+            </div>
+
+            <div class="flex items-center gap-2.5">
+                <button id="sfx-toggle" type="button" aria-label="Nyalakan atau matikan efek suara" aria-pressed="true" class="w-10 h-10 rounded-full bg-cream border-[2.5px] border-ink flex items-center justify-center shadow-[0_3px_0_#1E1B18] active:translate-y-0.5 transition-all">
+                    <i data-lucide="volume-2" id="sfx-icon" class="w-5 h-5 text-ink"></i>
+                </button>
+
+                <button type="button" onclick="openCart()" class="clay-btn bg-cheese px-4 py-2 flex items-center gap-2 font-display font-bold text-sm sm:text-base" aria-label="Buka keranjang">
+                    <i data-lucide="shopping-bag" class="w-4 h-4 sm:w-5 sm:h-5"></i>
+                    <span class="hidden sm:inline">Keranjang</span>
+                    <span id="nav-cart-badge" class="bg-ink text-white text-xs font-extrabold px-2 py-0.5 rounded-full">0</span>
+                </button>
+
+                <button type="button" id="mobile-menu-btn" aria-label="Buka menu" aria-expanded="false" aria-controls="mobile-menu" class="lg:hidden w-10 h-10 rounded-full bg-white border-[2.5px] border-ink flex items-center justify-center shadow-[0_3px_0_#1E1B18]">
+                    <i data-lucide="menu" class="w-5 h-5"></i>
+                </button>
+            </div>
+        </nav>
+
+        <div id="mobile-menu" class="hidden lg:hidden max-w-6xl mx-auto mt-2 bg-white border-[3px] border-ink rounded-3xl p-4 shadow-[6px_6px_0_#1E1B18]">
+            <div class="flex flex-col gap-3 font-display font-semibold text-lg text-center">
+                <a href="#beranda" class="mobile-link py-1.5 rounded-xl hover:bg-cheese/30">Beranda</a>
+                <a href="#tentang" class="mobile-link py-1.5 rounded-xl hover:bg-cheese/30">Tentang Chijuu</a>
+                <a href="#cara-pesan" class="mobile-link py-1.5 rounded-xl hover:bg-cheese/30">Cara Pemesanan</a>
+                <a href="#katalog" class="mobile-link py-1.5 rounded-xl hover:bg-cheese/30">Katalog Menu</a>
+                <a href="#contact" class="mobile-link py-1.5 rounded-xl hover:bg-cheese/30">Kontak & Lokasi</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- 1. BERANDA -->
+        <section id="beranda" class="relative pt-8 pb-20 px-4 overflow-hidden">
+            <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+
+                <div class="lg:col-span-6 space-y-6 hero-stagger">
+                    <div class="inline-flex items-center gap-2 bg-white border-[2.5px] border-ink px-4 py-1.5 rounded-full shadow-[4px_4px_0_#1E1B18]">
+                        <span class="w-2.5 h-2.5 rounded-full bg-strawberry animate-ping" aria-hidden="true"></span>
+                        <span class="font-display font-bold text-xs sm:text-sm tracking-wide uppercase">Buka 24 Jam • Fresh Setiap Hari!</span>
+                    </div>
+
+                    <div class="relative">
+                        <span class="manga-sfx-text text-cheese text-2xl sm:text-3xl -rotate-6 inline-block mb-1">FUWA-FUWA! ふわふわ</span>
+                        <h1 class="font-display font-bold text-6xl sm:text-7xl lg:text-8xl leading-[0.95] tracking-tight text-ink">
+                            CHIJUU<span class="text-strawberry">.</span>
+                        </h1>
+                        <p class="font-display font-semibold text-xl sm:text-2xl text-ink/80 mt-2">Cheesecake Lumer ala Jepang!</p>
+                    </div>
+
+                    <p class="text-base sm:text-lg text-ink/80 leading-relaxed max-w-lg font-medium">
+                        Rasakan kelembutan keju yang lumer di setiap gigitan. Tersedia dalam varian <strong>Original</strong>, <strong>Strawberry</strong>, dan <strong>Oreo</strong> dengan harga ramah di kantong!
+                    </p>
+
+                    <div class="flex flex-wrap items-center gap-4 pt-2">
+                        <a href="#katalog" class="clay-btn bg-cheese px-7 py-3.5 font-display font-bold text-lg flex items-center gap-2.5">
+                            <span>Lihat Katalog</span>
+                            <i data-lucide="arrow-down-right" class="w-5 h-5" aria-hidden="true"></i>
+                        </a>
+                        <a href="#tentang" class="clay-btn bg-white px-6 py-3.5 font-display font-bold text-lg">Kenalan Yuk!</a>
+                    </div>
+
+                    <div class="grid grid-cols-3 gap-3 pt-4 max-w-md">
+                        <div class="bg-white border-[2.5px] border-ink rounded-2xl p-3 text-center shadow-[4px_4px_0_#1E1B18]">
+                            <div class="font-display font-bold text-xl text-ink">24 Jam</div>
+                            <div class="text-xs font-bold text-ink/70">Siap Melayani</div>
+                        </div>
+                        <div class="bg-white border-[2.5px] border-ink rounded-2xl p-3 text-center shadow-[4px_4px_0_#1E1B18]">
+                            <div class="font-display font-bold text-xl text-strawberry">3 Rasa</div>
+                            <div class="text-xs font-bold text-ink/70">Favorit</div>
+                        </div>
+                        <div class="bg-white border-[2.5px] border-ink rounded-2xl p-3 text-center shadow-[4px_4px_0_#1E1B18]">
+                            <div class="font-display font-bold text-xl text-cheeseDark">16rb</div>
+                            <div class="text-xs font-bold text-ink/70">Mulai Dari</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hero slider -->
+                <div class="lg:col-span-6 hero-stagger">
+                    <div class="relative clay-manga-card p-4 sm:p-6 bg-gradient-to-br from-amber-50 to-orange-100 manga-rays">
+                        <div class="flex items-center justify-between mb-4 pb-3 border-b-[2.5px] border-dashed border-ink/30">
+                            <div class="flex items-center gap-2">
+                                <span class="bg-ink text-white font-display font-bold text-xs px-3 py-1 rounded-full">PANEL 01</span>
+                                <span class="font-display font-bold text-sm text-ink/80">AUTO-SHOWCASE</span>
+                            </div>
+                            <div id="hero-slide-badge" class="bg-cheese border-2 border-ink px-3 py-0.5 rounded-full font-display font-bold text-xs shadow-[2px_2px_0_#1E1B18]" aria-live="polite">1 / 3 • ORIGINAL</div>
+                        </div>
+
+                        <div class="relative overflow-hidden rounded-2xl border-[3px] border-ink bg-white">
+                            <div id="hero-slider-track" class="flex transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]">
+                                <div class="w-full flex-shrink-0 relative group">
+                                    <div class="aspect-[4/3] w-full overflow-hidden bg-amber-100">
+                                        <img src="images/hero-1.jpg" onerror="this.src='https://placehold.co/800x600/FFD54F/1E1B18?text=CHIJUU+Original'" alt="Chijuu Original Cheesecake" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                                    </div>
+                                    <div class="p-4 bg-white border-t-[3px] border-ink flex items-center justify-between">
+                                        <div>
+                                            <span class="text-xs font-extrabold uppercase tracking-wider text-cheeseDark">Signature Classic</span>
+                                            <h3 class="font-display font-bold text-xl text-ink">Chijuu Original</h3>
+                                        </div>
+                                        <span class="bg-cheese border-2 border-ink px-3.5 py-1 rounded-full font-display font-bold text-base shadow-[3px_3px_0_#1E1B18]">Rp 16.000</span>
+                                    </div>
+                                </div>
+
+                                <div class="w-full flex-shrink-0 relative group">
+                                    <div class="aspect-[4/3] w-full overflow-hidden bg-pink-100">
+                                        <img src="images/hero-2.jpg" onerror="this.src='https://placehold.co/800x600/FF708D/FFFFFF?text=CHIJUU+Strawberry'" alt="Chijuu Strawberry Cheesecake" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                                    </div>
+                                    <div class="p-4 bg-white border-t-[3px] border-ink flex items-center justify-between">
+                                        <div>
+                                            <span class="text-xs font-extrabold uppercase tracking-wider text-strawberry">Sweet & Berry Fresh</span>
+                                            <h3 class="font-display font-bold text-xl text-ink">Chijuu Strawberry</h3>
+                                        </div>
+                                        <span class="bg-strawberry text-white border-2 border-ink px-3.5 py-1 rounded-full font-display font-bold text-base shadow-[3px_3px_0_#1E1B18]">Rp 18.000</span>
+                                    </div>
+                                </div>
+
+                                <div class="w-full flex-shrink-0 relative group">
+                                    <div class="aspect-[4/3] w-full overflow-hidden bg-stone-200">
+                                        <img src="images/hero-3.jpg" onerror="this.src='https://placehold.co/800x600/2D2926/FFFFFF?text=CHIJUU+Oreo'" alt="Chijuu Oreo Cheesecake" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                                    </div>
+                                    <div class="p-4 bg-white border-t-[3px] border-ink flex items-center justify-between">
+                                        <div>
+                                            <span class="text-xs font-extrabold uppercase tracking-wider text-ink/60">Crunchy Cookies & Cream</span>
+                                            <h3 class="font-display font-bold text-xl text-ink">Chijuu Oreo</h3>
+                                        </div>
+                                        <span class="bg-ink text-white border-2 border-ink px-3.5 py-1 rounded-full font-display font-bold text-base shadow-[3px_3px_0_#FFD54F]">Rp 18.000</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center justify-between mt-4">
+                            <div class="flex items-center gap-2" id="hero-dots">
+                                <button type="button" data-slide="0" aria-label="Slide 1" class="hero-dot w-8 h-3 rounded-full bg-ink border-2 border-ink transition-all"></button>
+                                <button type="button" data-slide="1" aria-label="Slide 2" class="hero-dot w-3 h-3 rounded-full bg-white border-2 border-ink transition-all"></button>
+                                <button type="button" data-slide="2" aria-label="Slide 3" class="hero-dot w-3 h-3 rounded-full bg-white border-2 border-ink transition-all"></button>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <button type="button" id="hero-prev" aria-label="Slide sebelumnya" class="w-9 h-9 rounded-full bg-white border-2 border-ink flex items-center justify-center shadow-[2px_2px_0_#1E1B18] active:translate-y-0.5">
+                                    <i data-lucide="chevron-left" class="w-5 h-5"></i>
+                                </button>
+                                <button type="button" id="hero-next" aria-label="Slide berikutnya" class="w-9 h-9 rounded-full bg-cheese border-2 border-ink flex items-center justify-center shadow-[2px_2px_0_#1E1B18] active:translate-y-0.5">
+                                    <i data-lucide="chevron-right" class="w-5 h-5"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="hidden sm:flex absolute -top-5 -right-4 bg-strawberry text-white border-[3px] border-ink px-4 py-1.5 rounded-2xl rotate-6 shadow-[4px_4px_0_#1E1B18] font-manga text-xl tracking-wider animate-float" aria-hidden="true">
+                            OISHII!! 美味しい!
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. TENTANG -->
+        <section id="tentang" class="py-20 px-4">
+            <div class="max-w-6xl mx-auto">
+                <div class="clay-soft p-6 sm:p-10 lg:p-12 reveal-section">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                        <div class="lg:col-span-5">
+                            <div class="clay-manga-card p-5 bg-cheese/30 relative">
+                                <div class="aspect-square rounded-2xl border-[3px] border-ink overflow-hidden bg-white relative">
+                                    <img src="images/tentang.jpg" onerror="this.src='https://placehold.co/600x600/FFF3CD/1E1B18?text=CHIJUU'" alt="Cheesecake CHIJUU" class="w-full h-full object-cover">
+                                    <div class="absolute bottom-3 left-3 right-3 bg-white/95 border-2 border-ink rounded-xl p-3 shadow-[3px_3px_0_#1E1B18]">
+                                        <p class="font-display font-bold text-sm text-ink">"Dibuat dengan resep lembut khas Jepang yang bikin mood langsung naik!"</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="lg:col-span-7 space-y-6">
+                            <div class="inline-block bg-ink text-cheese font-display font-bold text-xs px-4 py-1.5 rounded-full tracking-wider uppercase">CHAPTER 02 • TENTANG CHIJUU</div>
+                            <h2 class="font-display font-bold text-3xl sm:text-5xl text-ink leading-tight">
+                                Kenapa Harus <span class="underline decoration-cheese decoration-8 underline-offset-4">CHIJUU</span>?
+                            </h2>
+                            <p class="text-base sm:text-lg text-ink/80 leading-relaxed">
+                                <strong>CHIJUU</strong> lahir dari kecintaan kami pada dessert Jepang yang lembut, ringan, dan tidak bikin eneg. Cream cheese pilihan dipanggang dengan teknik khusus sehingga teksturnya selembut awan.
+                            </p>
+
+                            <div class="manga-bubble p-5 sm:p-6 bg-gradient-to-r from-amber-50 to-pink-50">
+                                <div class="flex items-start gap-3.5">
+                                    <span class="text-3xl" aria-hidden="true">✨</span>
+                                    <div>
+                                        <span class="font-manga text-strawberry text-xl tracking-wider">SPECIAL PROMO ALERT!</span>
+                                        <p class="font-display font-bold text-lg sm:text-xl text-ink mt-0.5">
+                                            Lagi pengen yang manis tapi takut kantong bolong? Di CHIJUU cheesecake premium mulai 16 ribuan. Sekali suap, langsung jatuh cinta!
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
+                                <div class="bg-white border-2 border-ink rounded-2xl p-3.5 shadow-[3px_3px_0_#1E1B18]">
+                                    <div class="text-2xl mb-1" aria-hidden="true">☁️</div>
+                                    <h4 class="font-display font-bold text-base">Super Fluffy</h4>
+                                    <p class="text-xs text-ink/70 mt-0.5">Tekstur lembut lumer di mulut tanpa seret.</p>
+                                </div>
+                                <div class="bg-white border-2 border-ink rounded-2xl p-3.5 shadow-[3px_3px_0_#1E1B18]">
+                                    <div class="text-2xl mb-1" aria-hidden="true">🍓</div>
+                                    <h4 class="font-display font-bold text-base">Topping Melimpah</h4>
+                                    <p class="text-xs text-ink/70 mt-0.5">Selai strawberry dan remahan Oreo yang crunchy.</p>
+                                </div>
+                                <div class="bg-white border-2 border-ink rounded-2xl p-3.5 shadow-[3px_3px_0_#1E1B18]">
+                                    <div class="text-2xl mb-1" aria-hidden="true">💸</div>
+                                    <h4 class="font-display font-bold text-base">Harga Bersahabat</h4>
+                                    <p class="text-xs text-ink/70 mt-0.5">Kualitas bintang lima, harga tetap ramah.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. CARA PEMESANAN -->
+        <section id="cara-pesan" class="py-16 px-4">
+            <div class="max-w-6xl mx-auto reveal-section">
+                <div class="text-center max-w-2xl mx-auto mb-12">
+                    <span class="bg-cheese border-2 border-ink px-4 py-1 rounded-full font-display font-bold text-xs uppercase tracking-wider shadow-[3px_3px_0_#1E1B18]">HOW TO ORDER</span>
+                    <h2 class="font-display font-bold text-4xl sm:text-5xl text-ink mt-3">Cara Pemesanan CHIJUU</h2>
+                    <p class="text-ink/75 mt-2 font-medium">Ikuti 4 langkah mudah berikut untuk memesan cheesecake favoritmu!</p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="clay-manga-card p-6 relative bg-white">
+                        <div class="w-12 h-12 rounded-2xl bg-cheese border-[2.5px] border-ink flex items-center justify-center font-display font-bold text-2xl shadow-[3px_3px_0_#1E1B18] mb-4">1</div>
+                        <h3 class="font-display font-bold text-xl mb-2">Pilih Varian</h3>
+                        <p class="text-sm text-ink/75 leading-relaxed">Pilih rasa favoritmu di <strong>Katalog</strong>: Original, Strawberry, atau Oreo.</p>
+                    </div>
+                    <div class="clay-manga-card p-6 relative bg-white">
+                        <div class="w-12 h-12 rounded-2xl bg-strawberry text-white border-[2.5px] border-ink flex items-center justify-center font-display font-bold text-2xl shadow-[3px_3px_0_#1E1B18] mb-4">2</div>
+                        <h3 class="font-display font-bold text-xl mb-2">Atur Jumlah</h3>
+                        <p class="text-sm text-ink/75 leading-relaxed">Tentukan jumlah porsi langsung di kartu produk, lalu klik tombol pesan.</p>
+                    </div>
+                    <div class="clay-manga-card p-6 relative bg-white">
+                        <div class="w-12 h-12 rounded-2xl bg-sky-300 border-[2.5px] border-ink flex items-center justify-center font-display font-bold text-2xl shadow-[3px_3px_0_#1E1B18] mb-4">3</div>
+                        <h3 class="font-display font-bold text-xl mb-2">Isi Data</h3>
+                        <p class="text-sm text-ink/75 leading-relaxed">Buka keranjang, lalu isi nama dan metode pengambilan atau alamat pengiriman.</p>
+                    </div>
+                    <div class="clay-manga-card p-6 relative bg-white">
+                        <div class="w-12 h-12 rounded-2xl bg-emerald-400 border-[2.5px] border-ink flex items-center justify-center font-display font-bold text-2xl shadow-[3px_3px_0_#1E1B18] mb-4">4</div>
+                        <h3 class="font-display font-bold text-xl mb-2">Kirim ke WhatsApp</h3>
+                        <p class="text-sm text-ink/75 leading-relaxed">Pesan otomatis tersusun, tinggal tekan kirim di WhatsApp CHIJUU.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. KATALOG -->
+        <section id="katalog" class="py-20 px-4">
+            <div class="max-w-6xl mx-auto reveal-section">
+                <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+                    <div>
+                        <span class="bg-strawberry text-white border-2 border-ink px-4 py-1 rounded-full font-display font-bold text-xs uppercase tracking-wider shadow-[3px_3px_0_#1E1B18]">MENU & ORDER</span>
+                        <h2 class="font-display font-bold text-4xl sm:text-5xl text-ink mt-3">Katalog CHIJUU</h2>
+                        <p class="text-ink/75 mt-1 font-medium">Pilih rasa favoritmu dan klik tombol pesan untuk masuk ke keranjang.</p>
+                    </div>
+
+                    <button type="button" onclick="openCart()" class="clay-btn bg-white px-5 py-3 flex items-center gap-3 self-start md:self-auto">
+                        <span class="text-xl" aria-hidden="true">🛍️</span>
+                        <div class="text-left">
+                            <div class="text-[11px] font-bold text-ink/60 uppercase">Total Pesanan Kamu</div>
+                            <div id="catalog-total-preview" class="font-display font-bold text-base text-ink">0 Item • Rp 0</div>
+                        </div>
+                    </button>
+                </div>
+
+                <div id="product-grid" class="grid grid-cols-1 md:grid-cols-3 gap-8"></div>
+            </div>
+        </section>
+
+        <!-- 5. KONTAK -->
+        <section id="contact" class="py-20 px-4">
+            <div class="max-w-6xl mx-auto reveal-section">
+                <div class="clay-soft p-6 sm:p-10">
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 items-start">
+
+                        <div class="space-y-6 min-w-0">
+                            <div>
+                                <span class="bg-cheese border-2 border-ink px-4 py-1 rounded-full font-display font-bold text-xs uppercase tracking-wider shadow-[3px_3px_0_#1E1B18]">CONNECT & ORDER</span>
+                                <h2 class="font-display font-bold text-3xl sm:text-4xl text-ink mt-3">Hubungi & Pesan Cepat</h2>
+                                <p class="text-ink/75 text-sm sm:text-base mt-1">Hubungi kami langsung atau kirim pesanan otomatis lewat WhatsApp.</p>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                                <a href="https://wa.me/6289682770233" target="_blank" rel="noopener" class="clay-manga-card p-3.5 bg-emerald-50 hover:bg-emerald-100 flex flex-col justify-between">
+                                    <div class="flex items-center justify-between mb-2">
+                                        <span class="w-9 h-9 rounded-xl bg-emerald-500 text-white border-2 border-ink flex items-center justify-center"><i data-lucide="message-circle" class="w-5 h-5"></i></span>
+                                        <i data-lucide="external-link" class="w-4 h-4 text-ink/50"></i>
+                                    </div>
+                                    <div>
+                                        <div class="text-[11px] font-bold text-emerald-800 uppercase">WhatsApp</div>
+                                        <div class="font-display font-bold text-sm text-ink truncate">0896-8277-0233</div>
+                                    </div>
+                                </a>
+
+                                <a href="https://instagram.com/chiju_id" target="_blank" rel="noopener" class="clay-manga-card p-3.5 bg-pink-50 hover:bg-pink-100 flex flex-col justify-between">
+                                    <div class="flex items-center justify-between mb-2">
+                                        <span class="w-9 h-9 rounded-xl bg-gradient-to-tr from-amber-400 via-pink-500 to-purple-600 text-white border-2 border-ink flex items-center justify-center"><i data-lucide="instagram" class="w-5 h-5"></i></span>
+                                        <i data-lucide="external-link" class="w-4 h-4 text-ink/50"></i>
+                                    </div>
+                                    <div>
+                                        <div class="text-[11px] font-bold text-pink-800 uppercase">Instagram</div>
+                                        <div class="font-display font-bold text-sm text-ink truncate">@chiju_id</div>
+                                    </div>
+                                </a>
+
+                                <a href="https://www.tiktok.com/@Chiju_id" target="_blank" rel="noopener" class="clay-manga-card p-3.5 bg-stone-100 hover:bg-stone-200 flex flex-col justify-between">
+                                    <div class="flex items-center justify-between mb-2">
+                                        <span class="w-9 h-9 rounded-xl bg-ink text-white border-2 border-ink flex items-center justify-center font-display font-bold text-sm">TT</span>
+                                        <i data-lucide="external-link" class="w-4 h-4 text-ink/50"></i>
+                                    </div>
+                                    <div>
+                                        <div class="text-[11px] font-bold text-ink/60 uppercase">TikTok</div>
+                                        <div class="font-display font-bold text-sm text-ink truncate">@Chiju_id</div>
+                                    </div>
+                                </a>
+                            </div>
+
+                            <!-- Form pesan WA -->
+                            <div class="clay-manga-card p-5 bg-white space-y-4">
+                                <div class="flex items-center justify-between border-b-2 border-dashed border-ink/20 pb-2.5">
+                                    <h3 class="font-display font-bold text-lg">📝 Form Pemesanan WhatsApp</h3>
+                                    <span class="text-xs font-bold bg-emerald-100 text-emerald-800 border border-ink px-2.5 py-0.5 rounded-full">Auto-Sync</span>
+                                </div>
+
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                    <div>
+                                        <label for="wa-customer-name" class="block text-xs font-bold mb-1">Nama Pemesan *</label>
+                                        <input type="text" id="wa-customer-name" placeholder="Contoh: Raka Pratama" autocomplete="name" class="w-full px-3.5 py-2 rounded-xl border-2 border-ink bg-cream text-sm font-medium focus:outline-none focus:bg-white">
+                                        <p id="err-name" class="hidden text-xs font-bold text-strawberry mt-1">Nama pemesan wajib diisi.</p>
+                                    </div>
+                                    <div>
+                                        <label for="wa-delivery-method" class="block text-xs font-bold mb-1">Metode Pengambilan</label>
+                                        <select id="wa-delivery-method" class="w-full px-3.5 py-2 rounded-xl border-2 border-ink bg-cream text-sm font-medium focus:outline-none focus:bg-white">
+                                            <option value="Ambil di Tempat (Pick-up)">Ambil di Tempat (Pick-up)</option>
+                                            <option value="Delivery (Depok & Bogor)">Delivery (Depok & Bogor)</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <label for="wa-customer-address" class="block text-xs font-bold mb-1">Alamat Pengiriman / Catatan</label>
+                                    <input type="text" id="wa-customer-address" placeholder="Isi jika pilih Delivery, atau catatan tambahan" class="w-full px-3.5 py-2 rounded-xl border-2 border-ink bg-cream text-sm font-medium focus:outline-none focus:bg-white">
+                                    <p id="err-address" class="hidden text-xs font-bold text-strawberry mt-1">Alamat wajib diisi untuk pengiriman.</p>
+                                </div>
+
+                                <div>
+                                    <div class="flex items-center justify-between mb-1">
+                                        <span class="text-xs font-bold text-ink/70">Preview Pesan WhatsApp:</span>
+                                        <button type="button" onclick="copyWaTemplate()" class="text-xs font-bold text-cheeseDark hover:underline flex items-center gap-1">
+                                            <i data-lucide="copy" class="w-3.5 h-3.5"></i> Salin Teks
+                                        </button>
+                                    </div>
+                                    <pre id="wa-template-preview" class="p-3.5 rounded-2xl bg-emerald-50/80 border-2 border-ink text-xs font-mono whitespace-pre-wrap text-ink leading-relaxed max-h-44 overflow-y-auto"></pre>
+                                </div>
+
+                                <div class="space-y-1 text-sm font-semibold text-ink/80">
+                                    <p>Ringkasan: <span id="form-summary">Keranjang masih kosong</span></p>
+                                    <p class="text-xs text-ink/60 leading-relaxed">Ongkir delivery dihitung setelah pesanan dikonfirmasi. Setelah itu bayar cash atau transfer SeaBank.</p>
+                                    <a href="#pembayaran" class="clay-btn hidden md:inline-flex bg-cheese px-4 py-1.5 font-display font-bold text-xs mt-1">Lihat metode pembayaran</a>
+                                </div>
+                                <button type="button" onclick="sendOrderToWhatsApp()" class="clay-btn w-full bg-emerald-400 hover:bg-emerald-500 text-ink py-3.5 font-display font-bold text-base sm:text-lg flex items-center justify-center gap-2.5">
+                                    <i data-lucide="send" class="w-5 h-5"></i>
+                                    <span>Kirim Pesanan ke WhatsApp</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Info toko & peta -->
+                        <div class="flex flex-col gap-6 min-w-0">
+                            <div class="clay-manga-card p-5 bg-white space-y-4">
+                                <h3 class="font-display font-bold text-xl flex items-center gap-2">📍 Info Toko</h3>
+                                <ul class="space-y-3 text-sm font-medium text-ink/85">
+                                    <li class="flex gap-3">
+                                        <i data-lucide="clock" class="w-5 h-5 flex-shrink-0 mt-0.5"></i>
+                                        <span><strong>Jam Buka:</strong> 24 Jam, setiap hari</span>
+                                    </li>
+                                    <li class="flex gap-3">
+                                        <i data-lucide="map-pin" class="w-5 h-5 flex-shrink-0 mt-0.5"></i>
+                                        <span><strong>Alamat:</strong> Jl.Kp bedahan RT04/RW04 Kec.Cibinong Kab.Bogor</span>
+                                    </li>
+                                    <li class="flex gap-3">
+                                        <i data-lucide="truck" class="w-5 h-5 flex-shrink-0 mt-0.5"></i>
+                                        <span><strong>Area Pengiriman:</strong> Depok dan Bogor</span>
+                                    </li>
+                                </ul>
+                                <div id="pembayaran" class="mt-2 p-5 rounded-2xl bg-gradient-to-br from-amber-50 to-pink-50 border-[3px] border-ink shadow-[5px_5px_0_#1E1B18] space-y-4 scroll-mt-28">
+    <h4 class="font-display font-bold text-xl sm:text-2xl flex items-center gap-2">
+        <span class="bg-cheese border-2 border-ink rounded-xl px-2 py-0.5 text-lg" aria-hidden="true">💳</span>
+        Metode Pembayaran
+    </h4>
+
+    <!-- Cash -->
+    <div class="flex items-center gap-3 rounded-2xl bg-white border-2 border-ink p-3">
+        <span class="w-9 h-9 rounded-xl bg-cheese border-2 border-ink flex items-center justify-center flex-shrink-0">
+            <i data-lucide="banknote" class="w-5 h-5"></i>
+        </span>
+        <div>
+            <p class="font-display font-bold text-base text-ink">Cash</p>
+            <p class="text-xs text-ink/70">Bayar langsung saat ambil atau saat pesanan diantar.</p>
+        </div>
+    </div>
+
+    <!-- Transfer SeaBank -->
+    <div class="flex flex-wrap items-center gap-3 rounded-2xl bg-white border-2 border-ink p-3">
+        <img src="images/seabank.jpg" alt="Logo SeaBank" class="h-9 w-auto rounded-lg border-2 border-ink flex-shrink-0">
+        <div class="flex-1 min-w-[160px]">
+            <p class="font-display font-bold text-base text-ink">Transfer SeaBank</p>
+            <p class="text-xs text-ink/70">a.n. Alifia</p>
+            <p id="bca-number" class="font-mono font-bold text-base text-ink select-all">901801218080</p>
+        </div>
+        <button type="button" onclick="copyBcaNumber()" class="clay-btn bg-cheese px-4 py-1.5 font-display font-bold text-xs flex-shrink-0">Salin Nomor</button>
+    </div>
+
+    <p class="text-xs text-ink/60">(jika ada kendala, segera hubungi admin)</p>
+</div>
+                                   
+                            </div>
+
+                            <div class="clay-manga-card p-3 bg-white flex flex-col">
+                               <div class="relative h-[320px] sm:h-[380px] rounded-2xl border-[3px] border-ink overflow-hidden bg-sky-100">
+                                    <iframe
+                                        title="Peta lokasi CHIJUU di Kp. Areman, Depok"
+                                        src="https://www.google.com/maps/embed?pb=!1m16!1m12!1m3!1d7929.235038519728!2d106.84147178460474!3d-6.443133089231062!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!2m1!1sJl.kp.bedahan%20RT.04%20RW.04%20Kec.Cibinong%20Kab.Bogor!5e0!3m2!1sen!2sid!4v1797176437573!5m2!1sen!2sid"
+                                        class="w-full h-full absolute inset-0 border-0"
+                                        allowfullscreen
+                                        loading="lazy"
+                                        referrerpolicy="no-referrer-when-downgrade">
+                                    </iframe>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="py-10 px-4 border-t-[3px] border-ink bg-white mt-10">
+        <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+            <div class="flex items-center gap-2.5">
+                <img src="images/logo.jpg" alt="" class="h-9 w-9 object-contain">
+                <span class="font-display font-bold text-xl">CHIJUU<span class="text-strawberry">!</span></span>
+                <span class="text-xs font-bold bg-cheese border border-ink px-2.5 py-0.5 rounded-full">Buka 24 Jam</span>
+            </div>
+            <p class="text-xs sm:text-sm font-semibold text-ink/70">
+                © 2026 CHIJUU Cheesecake
+            </p>
+        </div>
+        <nav aria-label="Navigasi footer" class="max-w-6xl mx-auto mt-6 pt-6 border-t-2 border-dashed border-ink/20 flex flex-wrap justify-center gap-x-6 gap-y-2 font-display font-semibold text-sm">
+            <a href="#beranda" class="hover:text-cheeseDark transition-colors">Beranda</a>
+            <a href="#tentang" class="hover:text-cheeseDark transition-colors">Tentang</a>
+            <a href="#cara-pesan" class="hover:text-cheeseDark transition-colors">Cara Pesan</a>
+            <a href="#katalog" class="hover:text-cheeseDark transition-colors">Katalog</a>
+            <a href="#contact" class="hover:text-cheeseDark transition-colors">Kontak</a>
+        </nav>
+    </footer>
+
+    <!-- TOMBOL KIRIM MENGAMBANG (HP) -->
+    <div id="mobile-sticky-bar" class="md:hidden fixed bottom-0 inset-x-0 z-40 p-3 bg-white border-t-[3px] border-ink flex items-center justify-between gap-3">
+        <div>
+            <div class="text-[11px] font-bold text-ink/60 uppercase">Total Estimasi</div>
+            <div id="sticky-total" class="font-display font-bold text-base text-ink">Rp 0</div>
+        </div>
+        <div class="flex items-center gap-2">
+        <a href="#pembayaran" class="clay-btn bg-cheese px-3 py-1.5 font-display font-bold text-[11px] leading-tight text-center max-w-[110px]">Lihat metode pembayaran</a>
+        <button type="button" onclick="sendOrderToWhatsApp()" class="clay-btn bg-emerald-400 px-4 py-2 font-display font-bold text-sm flex items-center gap-2">
+            <i data-lucide="send" class="w-4 h-4"></i> Kirim WA
+        </button>
+        </div>
+    </div>
+
+    <!-- KERANJANG -->
+    <div id="cart-drawer-backdrop" onclick="closeCart()" class="fixed inset-0 bg-ink/50 z-50 hidden opacity-0 transition-opacity duration-300"></div>
+
+    <aside id="cart-drawer" role="dialog" aria-modal="true" aria-labelledby="cart-title" class="fixed top-0 right-0 h-full w-full max-w-md bg-cream border-l-[4px] border-ink z-50 transform translate-x-full transition-transform duration-300 ease-out flex flex-col">
+        <div class="p-5 bg-cheese border-b-[3px] border-ink flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+                <span class="text-2xl" aria-hidden="true">🛍️</span>
+                <h3 id="cart-title" class="font-display font-bold text-2xl text-ink">Keranjang CHIJUU</h3>
+            </div>
+            <button type="button" onclick="closeCart()" aria-label="Tutup keranjang" class="w-9 h-9 rounded-full bg-white border-2 border-ink flex items-center justify-center shadow-[2px_2px_0_#1E1B18] active:translate-y-0.5">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+        </div>
+
+        <div id="cart-items-container" class="flex-1 overflow-y-auto p-5 space-y-3"></div>
+
+        <div class="p-5 bg-white border-t-[3px] border-ink space-y-4">
+            <div class="flex items-center justify-between">
+                <span class="font-bold text-ink/70">Total Estimasi:</span>
+                <span id="drawer-total-price" class="font-display font-bold text-2xl text-ink">Rp 0</span>
+            </div>
+            <button type="button" id="drawer-checkout-btn" onclick="proceedToCheckout()" class="clay-btn w-full bg-emerald-400 py-3.5 font-display font-bold text-lg flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed">
+                <span>Lanjut Isi Data Pemesan</span>
+                <i data-lucide="arrow-right" class="w-5 h-5"></i>
+            </button>
+        </div>
+    </aside>
+
+    <script>
+        // ========== KONFIGURASI (ubah di sini saja) ==========
+        const CONFIG = {
+            waNumber: '6289682770233',       // format internasional tanpa +
+            waDisplay: '0896-8277-0233',
+            storeName: 'CHIJUU',
+            storageKey: 'chijuu_cart_v1'
+        };
+
+        const PRODUCTS = {
+            original:   { id: 'original',   name: 'Cheesecake Original',   price: 16000, emoji: '🧀', img: "images/original.jpg", bg: 'bg-amber-100', tag: 'BEST SELLER ⭐', tagClass: 'bg-cheese text-ink', desc: 'Rasa autentik keju Jepang yang creamy, lembut, dan manisnya pas. Cocok untuk pencinta rasa klasik!', priceClass: 'text-cheeseDark bg-amber-50', btnClass: 'bg-cheese text-ink', qtyBtnClass: 'bg-cheese text-ink' },
+            strawberry: { id: 'strawberry', name: 'Cheesecake Strawberry', price: 18000, emoji: '🍓', img: "images/strawberry.jpg", bg: 'bg-pink-100', tag: 'FRESH BERRY 🍓', tagClass: 'bg-strawberry text-white', desc: 'Cheesecake lembut dengan selai strawberry segar yang manis-asam menyegarkan!', priceClass: 'text-strawberry bg-pink-50', btnClass: 'bg-strawberry text-white', qtyBtnClass: 'bg-strawberry text-white' },
+            oreo:       { id: 'oreo',       name: 'Cheesecake Oreo',       price: 18000, emoji: '🍪', img: "images/oreo.jpg", bg: 'bg-stone-200', tag: 'CRUNCHY 🍪', tagClass: 'bg-ink text-white', desc: 'Cream cheese lumer bertabur remahan biskuit Oreo yang renyah. Favorit anak muda!', priceClass: 'text-ink bg-stone-100', btnClass: 'bg-ink text-white', qtyBtnClass: 'bg-ink text-white' }
+        };
+
+        // ========== STATE ==========
+        const cardQuantities = { original: 1, strawberry: 1, oreo: 1 };
+        let cart = loadCart();
+
+        function loadCart() {
+            try {
+                const saved = JSON.parse(localStorage.getItem(CONFIG.storageKey) || '{}');
+                return Object.fromEntries(Object.entries(saved).filter(([id, q]) => PRODUCTS[id] && q > 0));
+            } catch (e) { return {}; }
+        }
+        function saveCart() {
+            try { localStorage.setItem(CONFIG.storageKey, JSON.stringify(cart)); } catch (e) {}
+        }
+
+        function formatRupiah(num) { return 'Rp ' + num.toLocaleString('id-ID'); }
+
+        // ========== SFX (Web Audio, tanpa file eksternal) ==========
+        let audioEnabled = true;
+        let audioCtx = null;
+
+        function playSound(type) {
+            if (!audioEnabled) return;
+            try {
+                if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                if (audioCtx.state === 'suspended') audioCtx.resume();
+                const now = audioCtx.currentTime;
+                const tone = (freq, start, dur, vol, wave, sweepTo) => {
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.type = wave;
+                    osc.frequency.setValueAtTime(freq, start);
+                    if (sweepTo) osc.frequency.exponentialRampToValueAtTime(sweepTo, start + dur * 0.8);
+                    gain.gain.setValueAtTime(vol, start);
+                    gain.gain.exponentialRampToValueAtTime(0.001, start + dur);
+                    osc.connect(gain); gain.connect(audioCtx.destination);
+                    osc.start(start); osc.stop(start + dur);
+                };
+                if (type === 'pop') tone(320, now, 0.11, 0.25, 'sine', 680);
+                else if (type === 'tick') tone(520, now, 0.05, 0.18, 'triangle', 180);
+                else if (type === 'success') [523.25, 659.25, 783.99].forEach((f, i) => tone(f, now + i * 0.075, 0.28, 0.2, 'sine'));
+            } catch (e) { /* audio tidak tersedia */ }
+        }
+
+        function toggleAudio() {
+            audioEnabled = !audioEnabled;
+            const btn = document.getElementById('sfx-toggle');
+            const icon = document.getElementById('sfx-icon');
+            icon.setAttribute('data-lucide', audioEnabled ? 'volume-2' : 'volume-x');
+            btn.setAttribute('aria-pressed', String(audioEnabled));
+            lucide.createIcons();
+            if (audioEnabled) { playSound('pop'); showToast('SFX Aktif! 🔊', 'Efek suara dinyalakan.', 'cheese'); }
+            else showToast('SFX Dimatikan 🔇', 'Mode senyap aktif.', 'default');
+        }
+
+        // ========== TOAST ==========
+        function showToast(title, message, variant = 'cheese') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            const bg = { cheese: 'bg-cheese text-ink', strawberry: 'bg-strawberry text-white', emerald: 'bg-emerald-400 text-ink', default: 'bg-white text-ink' };
+            const icon = variant === 'emerald' ? '✅' : variant === 'strawberry' ? '🍓' : '🧀';
+            toast.className = `pointer-events-auto border-[3px] border-ink rounded-2xl p-3.5 shadow-[5px_5px_0_#1E1B18] ${bg[variant] || bg.cheese} flex items-start gap-3`;
+            toast.innerHTML = `
+                <div class="w-8 h-8 rounded-xl bg-white border-2 border-ink flex items-center justify-center flex-shrink-0 text-base" aria-hidden="true">${icon}</div>
+                <div class="flex-1 min-w-0">
+                    <div class="font-display font-bold text-sm leading-tight"></div>
+                    <div class="text-xs font-semibold opacity-90 mt-0.5 leading-snug"></div>
+                </div>`;
+            toast.querySelector('.font-display').textContent = title;
+            toast.querySelector('.text-xs').textContent = message;
+            container.appendChild(toast);
+
+            gsap.fromTo(toast, { x: 80, opacity: 0, scale: 0.85, rotate: 4 }, { x: 0, opacity: 1, scale: 1, rotate: 0, duration: 0.45, ease: 'back.out(1.8)' });
+            setTimeout(() => {
+                gsap.to(toast, { x: 80, opacity: 0, scale: 0.9, duration: 0.3, ease: 'power2.in', onComplete: () => toast.remove() });
+            }, 3200);
+        }
+
+        // ========== KATALOG ==========
+        function renderCatalog() {
+            const grid = document.getElementById('product-grid');
+            grid.innerHTML = Object.values(PRODUCTS).map(p => `
+                <article class="clay-manga-card overflow-hidden flex flex-col justify-between bg-white">
+                    <div>
+                        <div class="relative aspect-[4/3] ${p.bg} border-b-[3px] border-ink overflow-hidden group">
+                            <img src="${p.img}" alt="${p.name}" loading="lazy" onerror="this.src='https://placehold.co/600x450/FFD54F/1E1B18?text=${encodeURIComponent(p.name)}'" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <span class="absolute top-3 left-3 ${p.tagClass} border-2 border-ink px-3 py-1 rounded-full font-display font-bold text-xs shadow-[2px_2px_0_#1E1B18]">${p.tag}</span>
+                        </div>
+                        <div class="p-6">
+                            <div class="flex items-start justify-between gap-2">
+                                <h3 class="font-display font-bold text-2xl text-ink">${p.name}</h3>
+                                <span class="font-display font-bold text-xl ${p.priceClass} border-2 border-ink px-3 py-0.5 rounded-xl whitespace-nowrap">${formatRupiah(p.price)}</span>
+                            </div>
+                            <p class="text-sm text-ink/75 mt-2.5 leading-relaxed">${p.desc}</p>
+                        </div>
+                    </div>
+                    <div class="px-6 pb-6 pt-2 space-y-3">
+                        <div class="flex items-center justify-between bg-cream border-2 border-ink rounded-2xl p-2">
+                            <span class="text-xs font-bold pl-2 text-ink/70" id="label-${p.id}">Jumlah Porsi:</span>
+                            <div class="flex items-center gap-2">
+                                <button type="button" onclick="updateCardQty('${p.id}', -1)" aria-label="Kurangi jumlah ${p.name}" class="w-8 h-8 rounded-xl bg-white border-2 border-ink font-display font-bold text-lg flex items-center justify-center hover:bg-gray-100 active:translate-y-0.5">-</button>
+                                <span id="qty-${p.id}" aria-live="polite" class="w-7 text-center font-display font-bold text-base">${cardQuantities[p.id]}</span>
+                                <button type="button" onclick="updateCardQty('${p.id}', 1)" aria-label="Tambah jumlah ${p.name}" class="w-8 h-8 rounded-xl ${p.qtyBtnClass} border-2 border-ink font-display font-bold text-lg flex items-center justify-center active:translate-y-0.5">+</button>
+                            </div>
+                        </div>
+                        <button type="button" onclick="addToCart('${p.id}')" class="clay-btn w-full ${p.btnClass} py-3 font-display font-bold text-base flex items-center justify-center gap-2">
+                            <i data-lucide="plus-circle" class="w-5 h-5"></i>
+                            <span>Pesan ${p.name.replace('Cheesecake ', '')}</span>
+                        </button>
+                    </div>
+                </article>`).join('');
+            lucide.createIcons();
+        }
+
+        function updateCardQty(id, delta) {
+            playSound('tick');
+            cardQuantities[id] = Math.min(99, Math.max(1, cardQuantities[id] + delta));
+            document.getElementById(`qty-${id}`).textContent = cardQuantities[id];
+        }
+
+        function addToCart(id) {
+            const qty = cardQuantities[id];
+            cart[id] = (cart[id] || 0) + qty;
+            cardQuantities[id] = 1;
+            document.getElementById(`qty-${id}`).textContent = '1';
+            saveCart();
+            playSound('success');
+            renderCart();
+            updateWaPreview();
+            showToast('Ditambahkan ke Keranjang! 🎉', `${qty}x ${PRODUCTS[id].name} siap dipesan.`, id === 'strawberry' ? 'strawberry' : 'cheese');
+        }
+
+        // ========== KERANJANG ==========
+        function getCartTotals() {
+            let items = 0, total = 0;
+            for (const [id, qty] of Object.entries(cart)) {
+                items += qty;
+                total += PRODUCTS[id].price * qty;
+            }
+            return { items, total };
+        }
+
+        function renderCart() {
+            const container = document.getElementById('cart-items-container');
+            const { items, total } = getCartTotals();
+            const entries = Object.entries(cart);
+
+            if (entries.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-12 px-4">
+                        <div class="text-5xl mb-3" aria-hidden="true">🍽️</div>
+                        <h4 class="font-display font-bold text-xl text-ink">Keranjang Masih Kosong</h4>
+                        <p class="text-sm text-ink/70 mt-1">Pilih cheesecake favoritmu di bagian Katalog dulu ya!</p>
+                    </div>`;
+            } else {
+                container.innerHTML = entries.map(([id, qty]) => {
+                    const p = PRODUCTS[id];
+                    return `
+                        <div class="bg-white border-[2.5px] border-ink rounded-2xl p-3.5 shadow-[4px_4px_0_#1E1B18] flex items-center justify-between gap-3">
+                            <div class="flex items-center gap-3 min-w-0">
+                                <div class="w-11 h-11 rounded-xl ${p.bg} border-2 border-ink flex items-center justify-center text-2xl flex-shrink-0" aria-hidden="true">${p.emoji}</div>
+                                <div class="min-w-0">
+                                    <h4 class="font-display font-bold text-base text-ink leading-tight truncate">${p.name}</h4>
+                                    <div class="text-xs font-bold text-ink/70 mt-0.5">${formatRupiah(p.price)} / pcs</div>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-1.5 flex-shrink-0">
+                                <button type="button" onclick="updateCartItemQty('${id}', -1)" aria-label="Kurangi ${p.name}" class="w-7 h-7 rounded-lg bg-cream border-2 border-ink font-display font-bold flex items-center justify-center">-</button>
+                                <span class="w-6 text-center font-display font-bold text-sm">${qty}</span>
+                                <button type="button" onclick="updateCartItemQty('${id}', 1)" aria-label="Tambah ${p.name}" class="w-7 h-7 rounded-lg bg-cheese border-2 border-ink font-display font-bold flex items-center justify-center">+</button>
+                            </div>
+                        </div>`;
+                }).join('');
+            }
+
+            document.getElementById('nav-cart-badge').textContent = items;
+            document.getElementById('catalog-total-preview').textContent = `${items} Item • ${formatRupiah(total)}`;
+            document.getElementById('drawer-total-price').textContent = formatRupiah(total);
+            document.getElementById('drawer-checkout-btn').disabled = items === 0;
+            document.getElementById('form-summary').textContent = items ? `${items} item • ${formatRupiah(total)}` : 'Keranjang masih kosong';
+            document.getElementById('sticky-total').textContent = formatRupiah(total);
+            document.getElementById('mobile-sticky-bar').classList.toggle('hidden', items === 0);
+        }
+
+        function updateCartItemQty(id, delta) {
+            playSound('tick');
+            if (!cart[id]) return;
+            cart[id] += delta;
+            if (cart[id] <= 0) delete cart[id];
+            saveCart();
+            renderCart();
+            updateWaPreview();
+        }
+
+        function openCart() {
+            playSound('pop');
+            const backdrop = document.getElementById('cart-drawer-backdrop');
+            const drawer = document.getElementById('cart-drawer');
+            backdrop.classList.remove('hidden');
+            requestAnimationFrame(() => {
+                backdrop.classList.remove('opacity-0');
+                drawer.classList.remove('translate-x-full');
+            });
+            drawer.querySelector('button').focus();
+        }
+
+        function closeCart() {
+            playSound('tick');
+            const backdrop = document.getElementById('cart-drawer-backdrop');
+            const drawer = document.getElementById('cart-drawer');
+            backdrop.classList.add('opacity-0');
+            drawer.classList.add('translate-x-full');
+            setTimeout(() => backdrop.classList.add('hidden'), 300);
+        }
+
+        function proceedToCheckout() {
+            if (getCartTotals().items === 0) return;
+            closeCart();
+            document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+            setTimeout(() => document.getElementById('wa-customer-name').focus(), 600);
+        }
+
+        // ========== FORM & PESAN WHATSAPP ==========
+        function buildWaMessage() {
+            const name = document.getElementById('wa-customer-name').value.trim();
+            const method = document.getElementById('wa-delivery-method').value;
+            const address = document.getElementById('wa-customer-address').value.trim();
+
+            const lines = Object.entries(cart).map(([id, qty]) => {
+                const p = PRODUCTS[id];
+                return `• ${qty}x ${p.name} (${formatRupiah(p.price * qty)})`;
+            });
+            const { total } = getCartTotals();
+
+            return [
+                'Halo kak *CHIJUU*! 🧀✨',
+                'Saya mau pesan cheesecake dong:',
+                '',
+                '*DETAIL PESANAN:*',
+                lines.length ? lines.join('\n') : '(keranjang masih kosong)',
+                `*Total Estimasi:* ${formatRupiah(total)}`,
+                '',
+                '*DATA PEMESAN:*',
+                `• Nama: ${name || '-'}`,
+                `• Metode: ${method}`,
+                `• ${method.startsWith('Delivery') ? 'Alamat' : 'Catatan'}: ${address || '-'}`,
+                '',
+                'Mohon info ketersediaan dan total akhirnya ya kak. Terima kasih! 🙏'
+            ].join('\n');
+        }
+
+        function updateWaPreview() {
+            document.getElementById('wa-template-preview').textContent = buildWaMessage();
+        }
+
+        function validateForm() {
+            const name = document.getElementById('wa-customer-name').value.trim();
+            const method = document.getElementById('wa-delivery-method').value;
+            const address = document.getElementById('wa-customer-address').value.trim();
+            const errName = document.getElementById('err-name');
+            const errAddr = document.getElementById('err-address');
+
+            const nameOk = name.length > 0;
+            const addrOk = !method.startsWith('Delivery') || address.length > 0;
+
+            errName.classList.toggle('hidden', nameOk);
+            errAddr.classList.toggle('hidden', addrOk);
+
+            if (!nameOk) document.getElementById('wa-customer-name').focus();
+            else if (!addrOk) document.getElementById('wa-customer-address').focus();
+
+            return nameOk && addrOk;
+        }
+
+        function sendOrderToWhatsApp() {
+            if (getCartTotals().items === 0) {
+                showToast('Keranjang Kosong 🛒', 'Pilih cheesecake dulu sebelum mengirim pesanan.', 'strawberry');
+                return;
+            }
+            if (!validateForm()) {
+                playSound('tick');
+                showToast('Data Belum Lengkap', 'Lengkapi nama dan alamat pengiriman ya.', 'strawberry');
+                return;
+            }
+            const url = `https://wa.me/${CONFIG.waNumber}?text=${encodeURIComponent(buildWaMessage())}`;
+            playSound('success');
+            showToast('Membuka WhatsApp... 💬', 'Pesanan kamu sudah disiapkan.', 'emerald');
+            window.location.href = url;
+        }
+
+        async function copyWaTemplate() {
+            const text = buildWaMessage();
+            try {
+                await navigator.clipboard.writeText(text);
+            } catch (e) {
+                const ta = document.createElement('textarea');
+                ta.value = text;
+                ta.setAttribute('readonly', '');
+                ta.style.position = 'fixed';
+                ta.style.opacity = '0';
+                document.body.appendChild(ta);
+                ta.select();
+                document.execCommand('copy');
+                ta.remove();
+            }
+            playSound('pop');
+            showToast('Teks Tersalin! 📋', 'Template pesan sudah ada di clipboard.', 'emerald');
+        }
+
+        // ========== HERO SLIDER ==========
+        let currentSlide = 0;
+        const totalSlides = 3;
+        const slideLabels = ['1 / 3 • ORIGINAL', '2 / 3 • STRAWBERRY', '3 / 3 • OREO'];
+        let autoSlide;
+
+        function renderSlider() {
+            document.getElementById('hero-slider-track').style.transform = `translateX(-${currentSlide * 100}%)`;
+            document.getElementById('hero-slide-badge').textContent = slideLabels[currentSlide];
+            document.querySelectorAll('.hero-dot').forEach((dot, i) => {
+                const active = i === currentSlide;
+                dot.classList.toggle('w-8', active);
+                dot.classList.toggle('bg-ink', active);
+                dot.classList.toggle('w-3', !active);
+                dot.classList.toggle('bg-white', !active);
+            });
+        }
+
+        function goToSlide(i) {
+            currentSlide = (i + totalSlides) % totalSlides;
+            renderSlider();
+            restartAutoSlide();
+        }
+
+        function restartAutoSlide() {
+            clearInterval(autoSlide);
+            if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                autoSlide = setInterval(() => { currentSlide = (currentSlide + 1) % totalSlides; renderSlider(); }, 3500);
+            }
+        }
+
+        // ========== SALIN NOMOR REKENING ==========
+        async function copyBcaNumber() {
+            const text = document.getElementById('bca-number').textContent.trim();
+            try {
+                await navigator.clipboard.writeText(text);
+            } catch (e) {
+                const ta = document.createElement('textarea');
+                ta.value = text;
+                ta.setAttribute('readonly', '');
+                ta.style.position = 'fixed';
+                ta.style.opacity = '0';
+                document.body.appendChild(ta);
+                ta.select();
+                document.execCommand('copy');
+                ta.remove();
+            }
+            playSound('pop');
+            showToast('Nomor Tersalin! 🏦', 'Nomor rekening SeaBank sudah ada di clipboard.', 'emerald');
+        }
+
+        // ========== INIT ==========
+        document.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons();
+            renderCatalog();
+            renderCart();
+            updateWaPreview();
+            renderSlider();
+            restartAutoSlide();
+
+            // Tombol slider
+            document.getElementById('hero-prev').addEventListener('click', () => { playSound('tick'); goToSlide(currentSlide - 1); });
+            document.getElementById('hero-next').addEventListener('click', () => { playSound('tick'); goToSlide(currentSlide + 1); });
+            document.querySelectorAll('.hero-dot').forEach(dot => {
+                dot.addEventListener('click', () => { playSound('tick'); goToSlide(Number(dot.dataset.slide)); });
+            });
+
+            // Menu
+            const menuBtn = document.getElementById('mobile-menu-btn');
+            const menu = document.getElementById('mobile-menu');
+            menuBtn.addEventListener('click', () => {
+                const open = menu.classList.toggle('hidden') === false;
+                menuBtn.setAttribute('aria-expanded', String(open));
+            });
+            document.querySelectorAll('.mobile-link').forEach(link => {
+                link.addEventListener('click', () => { menu.classList.add('hidden'); menuBtn.setAttribute('aria-expanded', 'false'); playSound('tick'); });
+            });
+
+            // Efek suara
+            document.getElementById('sfx-toggle').addEventListener('click', toggleAudio);
+
+            // Form live preview
+            ['wa-customer-name', 'wa-customer-address'].forEach(id => {
+                document.getElementById(id).addEventListener('input', () => {
+                    updateWaPreview();
+                    document.getElementById(id === 'wa-customer-name' ? 'err-name' : 'err-address').classList.add('hidden');
+                });
+            });
+            document.getElementById('wa-delivery-method').addEventListener('change', () => {
+                updateWaPreview();
+                document.getElementById('err-address').classList.add('hidden');
+            });
+
+            // Tutup keranjang dengan Escape
+            document.addEventListener('keydown', e => { if (e.key === 'Escape') closeCart(); });
+
+            // Animasi GSAP
+            gsap.registerPlugin(ScrollTrigger);
+            gsap.from('.hero-stagger', { y: 35, opacity: 0, duration: 0.85, stagger: 0.18, ease: 'back.out(1.4)' });
+            gsap.utils.toArray('.reveal-section').forEach(section => {
+                gsap.from(section, {
+                    y: 45, opacity: 0, duration: 0.8, ease: 'power3.out',
+                    scrollTrigger: { trigger: section, start: 'top 82%', toggleActions: 'play none none none' }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
